@@ -38,7 +38,7 @@ export default function Register() {
         <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
 
         <label>Password (at least 6 characters)</label>
-        <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+        <input type="password" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} required />
 
         <button className="btn btn-primary" type="submit">Register</button>
         <p className="muted">Already have an account? <Link to="/login">Log in</Link></p>

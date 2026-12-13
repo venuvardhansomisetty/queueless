@@ -50,8 +50,8 @@ public class QueueScheduler {
                     }
                     notificationService.notifyUser(entry.getUser(), message);
 
-                    entry.setNotified(true); // so we do not send it again next minute
-                    queueRepo.save(entry);
+                    // update only the notified column so we don't overwrite concurrent status changes
+                    queueRepo.markNotified(entry.getId());
                 }
             } catch (Exception e) {
                 log.warn("Reminder failed for token {}: {}", entry.getId(), e.getMessage());

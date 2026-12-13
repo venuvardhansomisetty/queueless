@@ -1,4 +1,5 @@
 import { createContext, useContext, useState } from "react";
+import { getSavedUser } from "./api";
 
 // Context = a box of data that any page can read without passing props again and again.
 // Here the box holds the logged-in user (name, role, token).
@@ -6,10 +7,7 @@ const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   // start with the user saved in the browser (so refresh does not log you out)
-  const [user, setUser] = useState(() => {
-    const saved = localStorage.getItem("queueless_user");
-    return saved ? JSON.parse(saved) : null;
-  });
+  const [user, setUser] = useState(getSavedUser);
 
   function login(data) {
     localStorage.setItem("queueless_user", JSON.stringify(data));

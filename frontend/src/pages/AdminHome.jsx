@@ -110,7 +110,7 @@ export default function AdminHome() {
   history.forEach((h) => {
     if (!h.staffId) return; // old records without a staff name
     if (!summary[h.staffId]) {
-      summary[h.staffId] = { name: h.staffName, completed: 0, skipped: 0, totalMinutes: 0, counted: 0 };
+      summary[h.staffId] = { staffId: h.staffId, name: h.staffName, completed: 0, skipped: 0, totalMinutes: 0, counted: 0 };
     }
     const row = summary[h.staffId];
     if (h.outcome === "COMPLETED") row.completed += 1;
@@ -149,7 +149,7 @@ export default function AdminHome() {
             <label>Email</label>
             <input type="email" value={staffForm.email} onChange={(e) => setStaffForm({ ...staffForm, email: e.target.value })} required />
             <label>Password (at least 6 characters)</label>
-            <input type="password" value={staffForm.password} onChange={(e) => setStaffForm({ ...staffForm, password: e.target.value })} required />
+            <input type="password" minLength={6} value={staffForm.password} onChange={(e) => setStaffForm({ ...staffForm, password: e.target.value })} required />
             <button className="btn btn-primary" type="submit">Create staff</button>
           </form>
         </div>
@@ -231,7 +231,7 @@ export default function AdminHome() {
                 </thead>
                 <tbody>
                   {summaryRows.map((r) => (
-                    <tr key={r.name}>
+                    <tr key={r.staffId}>
                       <td>{r.name}</td>
                       <td>{r.completed}</td>
                       <td>{r.skipped}</td>

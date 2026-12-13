@@ -1,9 +1,19 @@
 // All calls to the backend are written here, in ONE place.
-const BASE_URL = "http://localhost:8080/api";
+const BASE_URL = (import.meta.env.VITE_API_URL || "http://localhost:8080/api").replace(/\/+$/, "");
+
+export function getSavedUser() {
+  const saved = localStorage.getItem("queueless_user");
+  if (!saved) return null;
+  try {
+    return JSON.parse(saved);
+  } catch {
+    localStorage.removeItem("queueless_user");
+    return null;
+  }
+}
 
 function getToken() {
-  const saved = localStorage.getItem("queueless_user");
-  return saved ? JSON.parse(saved).token : null;
+  return getSavedUser()?.token || null;
 }
 
 async function request(method, path, body) {

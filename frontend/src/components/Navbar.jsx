@@ -14,7 +14,7 @@ export default function Navbar() {
     <header className="navbar">
       <span className="brand">QueueLess</span>
       <div className="navbar-right">
-        <span className="who">{user.name} ({user.role.toLowerCase()})</span>
+        <span className="who">{user?.name} ({user?.role?.toLowerCase()})</span>
         <button className="btn btn-ghost" onClick={handleLogout}>Log out</button>
       </div>
     </header>

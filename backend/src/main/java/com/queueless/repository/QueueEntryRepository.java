@@ -5,6 +5,10 @@ import com.queueless.model.QueueStatus;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.transaction.annotation.Transactional;
 
 public interface QueueEntryRepository extends JpaRepository<QueueEntry, Long> {
 
@@ -30,6 +34,12 @@ public interface QueueEntryRepository extends JpaRepository<QueueEntry, Long> {
 
     // tokens that are waiting and have not received the 10-minute reminder yet
     List<QueueEntry> findByStatusAndNotifiedFalse(QueueStatus status);
+
+    // update only the notified flag so concurrent call-next / cancel updates are never overwritten
+    @Modifying
+    @Transactional
+    @Query("update QueueEntry q set q.notified = true where q.id = :id")
+    void markNotified(@Param("id") Long id);
 
     // ----- work history -----
 
