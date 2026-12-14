@@ -19,4 +19,11 @@ if [ -z "$DB_URL" ]; then
   fi
 fi
 
+if [ -n "$DB_SCHEMA" ]; then
+  exec java \
+    "-Dspring.jpa.properties.hibernate.default_schema=${DB_SCHEMA}" \
+    "-Dspring.jpa.properties.hibernate.hbm2ddl.create_namespaces=true" \
+    -jar /app/app.jar
+fi
+
 exec java -jar /app/app.jar

@@ -1,9 +1,3 @@
-databases:
-  - name: queueless-db
-    plan: free
-    databaseName: queueless_db
-    user: queueless
-
 services:
   - type: web
     name: queueless-backend
@@ -12,26 +6,10 @@ services:
     plan: free
     healthCheckPath: /api/test
     envVars:
-      - key: DB_HOST
-        fromDatabase:
-          name: queueless-db
-          property: host
-      - key: DB_PORT
-        fromDatabase:
-          name: queueless-db
-          property: port
-      - key: DB_NAME
-        fromDatabase:
-          name: queueless-db
-          property: database
-      - key: DB_USERNAME
-        fromDatabase:
-          name: queueless-db
-          property: user
-      - key: DB_PASSWORD
-        fromDatabase:
-          name: queueless-db
-          property: password
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_SCHEMA
+        value: queueless
       - key: JWT_SECRET
         generateValue: true
       - key: CORS_ALLOWED_ORIGINS
